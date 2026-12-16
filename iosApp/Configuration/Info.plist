@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>Metrolist</string>
+    <string>Nitfly</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -29,8 +29,8 @@
             <string>Editor</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>metrolist-auth</string>
-                <string>metrolist</string>
+                <string>nitfly-auth</string>
+                <string>nitfly</string>
             </array>
         </dict>
     </array>
@@ -40,13 +40,13 @@
     <true/>
     <key>NSBonjourServices</key>
     <array>
-        <string>_metrolist-connect._tcp.</string>
+        <string>_nitfly-connect._tcp.</string>
         <string>_fcast._tcp.</string>
         <string>_googlecast._tcp.</string>
         <string>_sonos._tcp.</string>
     </array>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Metrolist uses the local network to find nearby devices for casting and Device Connect.</string>
+    <string>Nitfly uses the local network to find nearby devices for casting and Device Connect.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
@@ -63,7 +63,7 @@
     </array>
     <key>BGTaskSchedulerPermittedIdentifiers</key>
     <array>
-        <string>com.metrolist.automatic-backup</string>
+        <string>com.hanif.nitfly.automatic-backup</string>
     </array>
     <key>UILaunchScreen</key>
     <dict/>
@@ -79,7 +79,7 @@
         <string>UIInterfaceOrientationLandscapeRight</string>
     </array>
     <key>NSMicrophoneUsageDescription</key>
-    <string>Metrolist uses the microphone to recognize music playing nearby.</string>
+    <string>Nitfly uses the microphone to recognize music playing nearby.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSAllowsArbitraryLoads</key>
