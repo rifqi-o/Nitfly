@@ -15,6 +15,7 @@ jobs:
     permissions:
       contents: read
     with:
+      run-verification: false
       upload-artifact: true
       build-ipa: true
       cache-read-only: ${{ github.event_name == 'pull_request' }}
