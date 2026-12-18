@@ -1,0 +1,60 @@
+workflows:
+  nitfly-ios-unsigned:
+    name: Build Nitfly IPA (Unsigned)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+      java: 21
+      vars:
+        GRADLE_OPTS: '-Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxRAMPercentage=60.0"'
+    scripts:
+      - name: Check environment and submodules
+        script: |
+          set -euo pipefail
+          uname -m
+          xcodebuild -version
+          java -version
+          git submodule update --init --recursive
+      - name: Generate App Icons
+        script: |
+          set -euo pipefail
+          mkdir -p iosApp/Assets.xcassets/AppIcon.appiconset
+          sips -s format png -z 1024 1024 logo.png --out iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          cat <<'EOF' > iosApp/Assets.xcassets/AppIcon.appiconset/Contents.json
+          {
+            "images" : [
+              {
+                "filename" : "AppIcon.png",
+                "idiom" : "universal",
+                "platform" : "ios",
+                "size" : "1024x1024"
+              }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+      - name: Prepare scripts
+        script: |
+          set -euo pipefail
+          chmod +x gradlew scripts/build_ios.sh
+      - name: Compile iOS release framework
+        script: |
+          set -euo pipefail
+          CONFIGURATION=Release ./gradlew :shared:linkReleaseFrameworkIosArm64 \
+            --no-configuration-cache \
+            -Porg.gradle.workers.max=2 \
+            -Pmetrolist.verifyPackaging=false
+      - name: Build iOS IPA
+        script: |
+          set -euo pipefail
+          env \
+            "ORG_GRADLE_PROJECT_org.gradle.workers.max=2" \
+            "ORG_GRADLE_PROJECT_metrolist.verifyPackaging=false" \
+            ./scripts/build_ios.sh --ipa
+          ls -la dist/
+    artifacts:
+      - dist/Nitfly.ipa
