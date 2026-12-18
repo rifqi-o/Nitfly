@@ -7,7 +7,7 @@ workflows:
       xcode: latest
       java: 21
       vars:
-        GRADLE_OPTS: '-Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxRAMPercentage=60.0"'
+        GRADLE_OPTS: '-Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m -XX:+UseG1GC -Dfile.encoding=UTF-8"'
     scripts:
       - name: Check environment and submodules
         script: |
@@ -46,13 +46,15 @@ workflows:
           set -euo pipefail
           CONFIGURATION=Release ./gradlew :shared:linkReleaseFrameworkIosArm64 \
             --no-configuration-cache \
-            -Porg.gradle.workers.max=2 \
+            --no-parallel \
+            --no-daemon \
+            -Porg.gradle.workers.max=1 \
             -Pmetrolist.verifyPackaging=false
       - name: Build iOS IPA
         script: |
           set -euo pipefail
           env \
-            "ORG_GRADLE_PROJECT_org.gradle.workers.max=2" \
+            "ORG_GRADLE_PROJECT_org.gradle.workers.max=1" \
             "ORG_GRADLE_PROJECT_metrolist.verifyPackaging=false" \
             ./scripts/build_ios.sh --ipa
           ls -la dist/
