@@ -193,8 +193,8 @@ jobs:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
       GRADLE_OPTS: >-
-        -Dorg.gradle.jvmargs="-XX:MaxRAMPercentage=60.0 -XX:+UseParallelGC -Dkotlin.daemon.jvm.options=-XX:MaxRAMPercentage=60.0"
-      ORG_GRADLE_PROJECT_org.gradle.workers.max: "2"
+        -Dorg.gradle.jvmargs="-Xmx5632m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC"
+      ORG_GRADLE_PROJECT_org.gradle.workers.max: "1"
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -279,7 +279,9 @@ jobs:
           ORG_GRADLE_PROJECT_metrolist.verifyPackaging: ${{ inputs.run-verification }}
           LYPRIO_BASE_URL: ${{ secrets.LYPRIO_BASE_URL }}
           LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
-        run: ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
+        run: |
+          echo "Host RAM bytes: $(sysctl -n hw.memsize)"
+          ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
 
       - name: Build iOS IPA
         env:
