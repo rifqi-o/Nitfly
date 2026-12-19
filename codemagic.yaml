@@ -7,7 +7,7 @@ workflows:
       xcode: latest
       java: 21
       vars:
-        GRADLE_OPTS: '-Dorg.gradle.jvmargs="-Xmx4608m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC -Dfile.encoding=UTF-8"'
+        GRADLE_OPTS: '-Dorg.gradle.jvmargs="-Xmx5632m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC -Dfile.encoding=UTF-8"'
     scripts:
       - name: Check environment and submodules
         script: |
