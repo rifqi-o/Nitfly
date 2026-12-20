@@ -188,12 +188,12 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
       GRADLE_OPTS: >-
-        -Dorg.gradle.jvmargs="-Xmx5632m -XX:MaxMetaspaceSize=768m -XX:+UseParallelGC"
+        -Dorg.gradle.jvmargs="-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC"
       ORG_GRADLE_PROJECT_org.gradle.workers.max: "1"
     steps:
       - name: Check out repository
@@ -281,7 +281,7 @@ jobs:
           LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
         run: |
           echo "Host RAM bytes: $(sysctl -n hw.memsize)"
-          ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache
+          ./gradlew :shared:linkReleaseFrameworkIosArm64 --no-configuration-cache --info
 
       - name: Build iOS IPA
         env:
