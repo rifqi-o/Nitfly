@@ -49,6 +49,7 @@ import com.metrolist.shared.constants.AudioTrackPlaybackParamsKey
 import com.metrolist.shared.constants.AutoBackupEnabledKey
 import com.metrolist.shared.constants.AutoBackupFrequencyKey
 import com.metrolist.shared.constants.AutoBackupLastSuccessEpochKey
+import com.metrolist.shared.constants.AutoDownloadPlaylistAdditionsKey
 import com.metrolist.shared.constants.AutoInstallUpdatesKey
 import com.metrolist.shared.constants.AutoPureBlackKey
 import com.metrolist.shared.constants.BlockAiSlopArtistsKey
@@ -175,6 +176,7 @@ import com.metrolist.shared.constants.PendingRemoteLibraryRemovalKeysJsonKey
 import com.metrolist.shared.constants.PendingSongVotesJsonKey
 import com.metrolist.shared.constants.PersistentPlaybackPositionKey
 import com.metrolist.shared.constants.PinMiniplayerOnHyprlandKey
+import com.metrolist.shared.constants.PlayAlongsideOtherAppsKey
 import com.metrolist.shared.constants.PlayVideosInMiniPlayerKey
 import com.metrolist.shared.constants.PlaybackClientHealthJsonKey
 import com.metrolist.shared.constants.PlaybackClientStatsJsonKey
@@ -189,10 +191,16 @@ import com.metrolist.shared.constants.PlaylistEditLockKey
 import com.metrolist.shared.constants.PlaylistPickerSortDirectionKey
 import com.metrolist.shared.constants.PlaylistPickerSortKey
 import com.metrolist.shared.constants.PlaylistSongSortingsKey
+import com.metrolist.shared.constants.PodcastSeekOnSkipKey
 import com.metrolist.shared.constants.PreferWordSyncedLyricsKey
 import com.metrolist.shared.constants.PromptContinuePlaybackKey
 import com.metrolist.shared.constants.QueuedYouTubeHistoryJsonKey
 import com.metrolist.shared.constants.RecentPlayedSearchSongsJsonKey
+import com.metrolist.shared.constants.RemoteApiAllowNetworkKey
+import com.metrolist.shared.constants.RemoteApiClientsKey
+import com.metrolist.shared.constants.RemoteApiEnabledKey
+import com.metrolist.shared.constants.RemoteApiMcpEnabledKey
+import com.metrolist.shared.constants.RemoteApiPortKey
 import com.metrolist.shared.constants.ReplaceSystemPreviousWithLikeKey
 import com.metrolist.shared.constants.ResumeOnBluetoothConnectKey
 import com.metrolist.shared.constants.ResumeOnOpenModeKey
@@ -215,6 +223,7 @@ import com.metrolist.shared.constants.ShowMiniPlayerSubscribeButtonKey
 import com.metrolist.shared.constants.ShowPlayerCastButtonKey
 import com.metrolist.shared.constants.ShowPlayerVideoButtonKey
 import com.metrolist.shared.constants.ShowTaskbarProgressKey
+import com.metrolist.shared.constants.SkipSoundProofArtistsKey
 import com.metrolist.shared.constants.SleepTimerDefaultFadeOutKey
 import com.metrolist.shared.constants.SleepTimerDefaultFinishCurrentSongKey
 import com.metrolist.shared.constants.SleepTimerDefaultMinutesKey
@@ -249,7 +258,6 @@ import com.metrolist.shared.constants.VideoViewerVisibleKey
 import com.metrolist.shared.constants.VoiceSearchEnabledKey
 import com.metrolist.shared.constants.WrappedCardDismissedYearKey
 import com.metrolist.shared.constants.WrappedCardV141ResetKey
-import com.metrolist.shared.constants.YouTubeCanvasModeKey
 import com.metrolist.shared.constants.YouTubeCanvasQualityKey
 import com.metrolist.shared.model.CollectionSort
 import com.metrolist.shared.model.LyricsProvider
@@ -257,6 +265,7 @@ import com.metrolist.shared.model.PlaylistPickerSort
 import com.metrolist.shared.model.PlaylistSongSort
 import com.metrolist.shared.model.SortDirection
 import com.metrolist.shared.playback.SleepTimerDefaults
+import com.metrolist.shared.remoteapi.DEFAULT_REMOTE_API_PORT
 import com.metrolist.shared.update.ReleaseVersion
 import com.metrolist.shared.youtube.playback.PlaybackNetworkState
 import com.metrolist.shared.youtube.playback.PlaybackNetworkStateStore
@@ -385,6 +394,7 @@ class Settings(
     var hideShortSongs by preference(HideShortSongsKey, false)
     var minimumSongDurationSeconds by preference(MinimumSongDurationSecondsKey, 30)
     var blockAiSlopArtists by preference(BlockAiSlopArtistsKey, true)
+    var skipSoundProofArtists by preference(SkipSoundProofArtistsKey, false)
     var aiSlopBlocklistCache by blobPreference(AiSlopBlocklistCacheKey)
     var aiSlopBlocklistUpdatedAt by preference(AiSlopBlocklistUpdatedAtKey, 0L)
     var knownUploadIdsJson by preference(KnownUploadIdsJsonKey, "")
@@ -546,9 +556,11 @@ class Settings(
     var skipSilence by preference(false)
     var skipSilenceInstant by preference(false)
     var keepPausedOnSongChange by preference(KeepPausedOnSongChangeKey, false)
+    var playAlongsideOtherApps by preference(PlayAlongsideOtherAppsKey, false)
     var autoSkipNextOnError by preference(false)
     var seekExtraSeconds by preference(false)
     var seekDurationSeconds by preference(SeekDurationSecondsKey, 10)
+    var podcastSeekOnSkip by preference(PodcastSeekOnSkipKey, false)
     var pauseOnMute by preference(PauseOnMuteKey, false)
     var replaceSystemPreviousWithLike by preference(ReplaceSystemPreviousWithLikeKey, false)
     var resumeOnBluetoothConnect by preference(ResumeOnBluetoothConnectKey, false)
@@ -689,6 +701,7 @@ class Settings(
     var customDownloadPath by preference("")
     var autoDownloadOnLike by preference(false)
     var autoDownloadSavedCollections by preference(false)
+    var autoDownloadPlaylistAdditions by preference(AutoDownloadPlaylistAdditionsKey, false)
     var keepDownloadedPlaylistsJson by preference(KeepDownloadedPlaylistsJsonKey, "")
     var desktopStoppedDownloadIdsJson by preference(DesktopStoppedDownloadIdsJsonKey, "")
     var androidLastStorageAudit by preference(AndroidLastStorageAuditKey, 0L)
@@ -796,6 +809,12 @@ class Settings(
     var deviceConnectDefaultDeviceId by preference(DeviceConnectDefaultDeviceIdKey, "")
     var deviceConnectServerPort by preference(DeviceConnectServerPortKey, 0)
 
+    var remoteApiEnabled by preference(RemoteApiEnabledKey, false)
+    var remoteApiMcpEnabled by preference(RemoteApiMcpEnabledKey, false)
+    var remoteApiAllowNetwork by preference(RemoteApiAllowNetworkKey, false)
+    var remoteApiPort by preference(RemoteApiPortKey, DEFAULT_REMOTE_API_PORT)
+    var remoteApiClients by preference(RemoteApiClientsKey, "")
+
     var swipeThumbnail by preference(true)
     var swipeSensitivity by preference(73f)
     var swipeToSong by preference(SwipeToSongKey, false)
@@ -849,7 +868,6 @@ class Settings(
     var musicVideoPlaybackEnabled by preference(MusicVideoPlaybackEnabledKey, true)
     var musicVideoQuality by preference(MusicVideoQualityKey, MusicVideoQuality.AUTO)
     var youtubeCanvasQuality by preference(YouTubeCanvasQualityKey, MusicVideoQuality.P480)
-    var youtubeCanvasMode by preference(YouTubeCanvasModeKey, YouTubeCanvasMode.SHORT_CLIPS)
 
     var libraryViewType by preference(LibraryViewType.LIST)
     var libraryFilter by preference(
@@ -1490,6 +1508,7 @@ class Settings(
                 setOf(
                     "listenTogetherPairedRoomCode",
                     "deviceConnectPairedDevices",
+                    RemoteApiClientsKey,
                     "spotifySession",
                     LyricsOpenRouterOAuthSessionKey,
                     DiscordPendingAuthSessionKey,
@@ -1498,15 +1517,18 @@ class Settings(
             secureSettingsKeys +
                 setOf(
                     "lastFmSessionExpired",
+                    SkipSoundProofArtistsKey,
                     "aiSlopBlocklistCache",
                     "aiSlopBlocklistUpdatedAt",
                     SpeedDialArtworkRefreshTimesKey,
                     "customDownloadPath",
                     DownloadQueueJsonKey,
+                    AutoDownloadPlaylistAdditionsKey,
                     KeepDownloadedPlaylistsJsonKey,
                     CarLightsDeviceAddressKey,
                     CarLightsDeviceNameKey,
                     AudioOffloadFailedBuildKey,
+                    PlayAlongsideOtherAppsKey,
                     "knownUploadIdsJson",
                     "hasNewUploads",
                     "desktopOnboardingComplete",
@@ -1520,6 +1542,9 @@ class Settings(
                     IosCustomFontRevisionKey,
                     "deviceConnectEnabled",
                     DeviceConnectExperimentalEnabledKey,
+                    RemoteApiEnabledKey,
+                    RemoteApiMcpEnabledKey,
+                    RemoteApiAllowNetworkKey,
                     "deviceConnectDeviceId",
                     "deviceConnectLastUsedDeviceId",
                     "listenTogetherAutoJoinPairedRoom",

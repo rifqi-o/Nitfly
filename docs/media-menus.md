@@ -26,6 +26,8 @@ The shared mobile playlist menu offers local hiding for remote and stored playli
 
 Built-in collections use the Speed Dial pin action and playlist rows: Liked songs, Downloaded, My top 100, Cached, Uploaded, New episodes, Episodes for later, History, and the weekly and monthly history playlists. Shortcut IDs resolve to their Library destinations. Tiles resolve titles from resources and use collection covers or icons, including for empty collections and signed-out users. Account playlist aliases share pin state with the corresponding shortcut. Desktop Home shows these pins in Speed Dial and excludes library and local sections elsewhere.
 
+Menus for a pinned item also offer Move earlier and Move later in Speed dial. Each moves the pin one place through the stored Speed Dial order, and the action is hidden for the first or last pin. Desktop reads the pin order from Home state, so it hides both actions while a Home chip is selected.
+
 ## Presentation
 
 | Surface | Difference and reason |
@@ -83,15 +85,9 @@ Queue keeps its rounded header container, shape and dimensions. During selection
 
 Desktop song details use the shared draggable scrollbar when the content exceeds the available height. Text selection and mouse-drag scrolling remain available.
 
-## Verification
+## Lyric sharing
 
 
 Run affected [platform checks](checks.md#platform-checks). Compile and exercise iOS on macOS. Check each changed host with available and unavailable items, guests, local audio and duplicate queue entries. Compare song, album, artist, playlist, queue and player menus with and without a playing track, including missing album/artist IDs, like/dislike, download progress, alternate sharing and playlist picker dismissal. Test touch, mouse, TV focus, keyboard and screen-reader actions, dismissal, failed loading and native callbacks on the target platform.
-
-Explicit-song headers must keep the badge visible after short, long and missing artist names, linked artists, large text and RTL. Desktop player overflow must show grouped rows and active checkmarks for connected devices, Cast, video, mini-player and fullscreen, including narrow windows.
-
-For desktop placement, check right-click and button menus after scrolling, with the sidebar visible, at different display scales and near window edges. Right-click menus start at the cursor and stay inside the window; button menus leave the trigger visible. Check motion, scrolling, outside-click and Escape dismissal, keyboard activation, RTL and reduced motion.
-
-For collection headers and selection, check Liked Music, an empty playlist, a remote playlist, an editable playlist, an album, Downloads, Cache, History and Queue at phone, medium and two-pane widths, with long translations, large fonts, RTL and animations disabled.
 
 Lyric sharing offers a 9:16 story image styled with the active theme colors and a 1:1 square image that keeps its saved background mode and colors. Both include artwork and track metadata; the story footer adds a YouTube Music link only for remote tracks. The dialog also offers plain-text sharing. Verify both formats, mobile share sheets, local songs and five selected lines.
